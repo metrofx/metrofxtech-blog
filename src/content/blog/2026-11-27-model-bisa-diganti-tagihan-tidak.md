@@ -3,6 +3,7 @@ title: "Model Bisa Diganti, Tagihan Tidak"
 description: "Catatan dari memasang router untuk beberapa model AI sekaligus. Saat kepintaran jadi barang biasa, yang perlu dihitung adalah pemakaiannya."
 date: 2026-11-27
 tags: ["AI", "LLM", "OmniRoute", "Token", "Biaya AI", "Komoditas", "DeepSeek"]
+image: "/images/hero-model-bisa-diganti-tagihan-tidak.jpg"
 lang: "id"
 draft: false
 ---
