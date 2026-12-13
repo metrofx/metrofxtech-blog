@@ -3,7 +3,7 @@ title: "Membuat AI Usage Mod di Herdr: Satu Status Bar untuk Semua Provider"
 description: "Tiap provider AI punya dashboard sendiri. Saya bikin mod Herdr yang nampilin usage, spending, dan reset mingguan di satu status bar — dari Antigravity hingga OpenAI."
 date: 2026-12-13
 tags: ["AI", "Herdr", "Developer Tools", "Cost Tracking", "Multi-Provider"]
-image: "/images/herdr-ai-usage-popup-hero.jpg"
+image: "/images/herdr-ai-usage-hero-full.jpg"
 lang: "id"
 draft: false
 ---
