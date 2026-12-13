@@ -96,7 +96,7 @@ Saya menggunakan **Pi** (coding agent harness) untuk implementasi. Pi read/write
 
 Lima pelajaran:
 
-**1. API design bervariasi wild.** Beberapa return balance, beberapa spend-only, beberapa butuh admin key, beberapa butuh browser session. Harus adaptasi per provider.
+**1. Desain API tiap provider beda jauh.** Beberapa return balance, beberapa spend-only, beberapa butuh admin key, beberapa butuh browser session. Harus adaptasi per provider.
 
 **2. Local cache > API untuk weekly tracking.** API tidak semuanya expose weekly spend. Capture balance at week-start lebih reliable.
 
