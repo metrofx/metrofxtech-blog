@@ -8,7 +8,7 @@ lang: "id"
 draft: false
 ---
 
-Weekend ini saya duduk di depan Herdr, terminal workspace manager yang menjalankan Claude Code, Codex, dan OpenCode bersamaan. Di kanan layar, popup AI usage menampilkan lima provider: Antigravity, OpenCode Go, OpenRouter, DeepSeek, OpenAI. Persentase usage, sisa credit, countdown reset mingguan — semuanya di satu tempat.
+Weekend ini saya duduk di depan Herdr, terminal workspace manager yang menjalankan Claude Code, Codex, dan OpenCode bersamaan. Di kiri layar, popup AI usage menampilkan lima provider: Antigravity, OpenCode Go, OpenRouter, DeepSeek, OpenAI. Persentase usage, sisa credit, countdown reset mingguan — semuanya di satu tempat.
 
 Ini bukan sekadar convenience. Ini **papan skor yang jujur** untuk siapa saja yang hidup di era multi-model.
 
