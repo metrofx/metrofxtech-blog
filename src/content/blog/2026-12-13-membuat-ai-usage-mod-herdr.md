@@ -8,7 +8,7 @@ lang: "id"
 draft: false
 ---
 
-Weekend ini saya duduk di depan Herdr, terminal workspace manager yang menjalankan Claude Code, Codex, dan OpenCode bersamaan. Di kiri layar, popup AI usage menampilkan lima provider: Antigravity, OpenCode Go, OpenRouter, DeepSeek, OpenAI. Persentase usage, sisa credit, countdown reset mingguan — semuanya di satu tempat.
+Weekend ini saya duduk di depan [Herdr](https://herdr.dev), terminal workspace manager yang menjalankan Claude Code, Codex, dan OpenCode bersamaan. Di kiri layar, popup AI usage menampilkan lima provider: Antigravity, OpenCode Go, OpenRouter, DeepSeek, OpenAI. Persentase usage, sisa credit, countdown reset mingguan — semuanya di satu tempat.
 
 Ini bukan sekadar convenience. Ini **papan skor yang jujur** untuk siapa saja yang hidup di era multi-model.
 
@@ -92,7 +92,7 @@ Popup detail menampilkan progress bar visual dan angka exact. Provider subscript
 
 ## Pelajaran dari 2 Jam Build dengan Pi
 
-Saya menggunakan **Pi** (coding agent harness) untuk implementasi. Pi read/write files, run bash, fetch docs. Bukan "AI write code for me" — lebih seperti **pair programming dengan senior engineer yang punya akses penuh ke codebase**.
+Saya menggunakan **[Pi](https://pi.dev)** (coding agent harness) untuk implementasi. Pi read/write files, run bash, fetch docs. Bukan "AI write code for me" — lebih seperti **pair programming dengan senior engineer yang punya akses penuh ke codebase**.
 
 Lima pelajaran:
 
