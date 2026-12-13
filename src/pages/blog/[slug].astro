@@ -34,20 +34,21 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
 >
   <style>
     .masthead {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--surface);
+      color: var(--ink);
       text-align: center;
       padding: 12px 24px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
     }
     .hero {
       max-width: 720px;
       margin: 0 auto;
       padding: 48px 24px 32px;
-      border-bottom: 2px solid var(--ink);
+      border-bottom: 2px solid var(--border);
     }
     .hero-eyebrow {
       font-family: 'JetBrains Mono', monospace;
@@ -190,16 +191,17 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
       padding: 0;
     }
     .article-footer {
-      background: var(--ink);
-      color: #888;
+      background: var(--surface);
+      color: var(--muted);
       text-align: center;
       padding: 24px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       line-height: 1.8;
+      border-top: 1px solid var(--border);
     }
     .article-footer a {
-      color: #a8d5a2;
+      color: var(--accent);
       text-decoration: none;
     }
     .article-footer a:hover {

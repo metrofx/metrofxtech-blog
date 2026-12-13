@@ -60,6 +60,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       --border-light: #f5f5f4;
       --highlight: #fff8e1;
       --mono: #2d6a4f;
+      --surface: #efeae4;
+      --surface-elevated: #e8e3dc;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -71,6 +73,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         --border-light: #2a2a44;
         --highlight: #3d3520;
         --mono: #6fc78a;
+        --surface: #222244;
+        --surface-elevated: #2a2a52;
       }
     }
 
@@ -82,6 +86,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       --border-light: #2a2a44;
       --highlight: #3d3520;
       --mono: #6fc78a;
+      --surface: #222244;
+      --surface-elevated: #2a2a52;
     }
 
     [data-theme="light"] {
@@ -92,6 +98,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       --border-light: #f5f5f4;
       --highlight: #fff8e1;
       --mono: #2d6a4f;
+      --surface: #efeae4;
+      --surface-elevated: #e8e3dc;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
