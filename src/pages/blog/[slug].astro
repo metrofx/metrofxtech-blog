@@ -34,15 +34,20 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
 >
   <style>
     .masthead {
+      display: block;
       background: var(--surface);
       color: var(--ink);
       text-align: center;
       padding: 12px 24px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       border-bottom: 1px solid var(--border);
+    }
+    .masthead:hover {
+      text-decoration: none;
+      color: var(--accent-text);
     }
     .hero {
       max-width: 720px;
@@ -52,10 +57,10 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
     }
     .hero-eyebrow {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 16px;
     }
     .hero h1 {
@@ -78,7 +83,7 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
     .hero-meta {
       margin-top: 24px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
@@ -98,11 +103,13 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
       max-width: 720px;
       margin: 0 auto;
       padding: 40px 24px 80px;
+      overflow-wrap: break-word;
     }
     .article-body :global(p) {
       margin-bottom: 1.4em;
     }
-    .article-body :global(p:first-of-type)::first-letter {
+    /* Drop cap only for a direct opening paragraph, so it can't leak into quotes or lists. */
+    .article-body :global(> p:first-of-type)::first-letter {
       font-family: 'Playfair Display', serif;
       font-size: 4.2em;
       font-weight: 900;
@@ -110,7 +117,7 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
       line-height: 0.75;
       margin: 6px 8px 0 0;
       padding-right: 10px;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .article-body :global(h2) {
       font-family: 'Playfair Display', serif;
@@ -163,8 +170,8 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
       margin: 2em 0;
     }
     .article-body :global(a) {
-      color: var(--accent);
-      border-bottom: 1px solid var(--accent);
+      color: var(--accent-text);
+      border-bottom: 1px solid var(--accent-text);
     }
     .article-body :global(a:hover) {
       border-bottom: none;
@@ -173,9 +180,10 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78em;
       background: var(--surface-elevated);
-      color: var(--accent);
+      color: var(--accent-text);
       padding: 2px 7px;
       border-radius: 3px;
+      overflow-wrap: anywhere;
     }
     .article-body :global(pre) {
       background: var(--surface-elevated);
@@ -190,19 +198,48 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
       background: none;
       color: inherit;
       padding: 0;
+      overflow-wrap: normal;
+    }
+    /* Tables scroll inside their own container instead of being clipped by the page. */
+    .article-body :global(table) {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      margin-bottom: 1.4em;
+      font-size: 0.9em;
+    }
+    .article-body :global(th), .article-body :global(td) {
+      border: 1px solid var(--border);
+      padding: 0.5em 0.9em;
+      text-align: left;
+      vertical-align: top;
+    }
+    .article-body :global(th) {
+      background: var(--surface-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .article-body :global(img) {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
     }
     .article-footer {
       background: var(--surface);
       color: var(--muted);
       text-align: center;
-      padding: 24px;
+      padding: 24px 24px calc(72px + env(safe-area-inset-bottom, 0px));
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.8;
       border-top: 1px solid var(--border);
     }
     .article-footer a {
-      color: var(--accent);
+      color: var(--accent-text);
       text-decoration: none;
     }
     .article-footer a:hover {
@@ -210,17 +247,16 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
     }
     .source-link {
       max-width: 720px;
-      margin: 0 auto;
+      margin: 0 auto 2rem;
       padding: 0 24px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
       text-align: center;
-      margin-bottom: 2rem;
     }
     .source-link a {
-      color: var(--accent);
-      border-bottom: 1px solid var(--accent);
+      color: var(--accent-text);
+      border-bottom: 1px solid var(--accent-text);
     }
     .source-link a:hover {
       border-bottom: none;
@@ -228,20 +264,20 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
     .back-link {
       display: inline-block;
       margin-bottom: 8px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
     .back-link:hover {
-      color: var(--accent);
+      color: var(--accent-text);
     }
     @media (max-width: 600px) {
-      body { font-size: 16px; }
+      :global(body) { font-size: 16px; }
       .hero { padding: 32px 16px 24px; }
       .article-body { padding: 28px 16px 60px; }
-      .article-body :global(p:first-of-type)::first-letter {
+      .article-body :global(> p:first-of-type)::first-letter {
         font-size: 3.6em;
         padding-right: 8px;
       }
@@ -252,19 +288,19 @@ const canonical = new URL(`/blog/${post.slug}/`, Astro.site).toString();
     }
   </style>
 
-  <div class="masthead">Teknologi, AI & Geopolitik</div>
+  <a class="masthead" href="/">Teknologi, AI &amp; Geopolitik</a>
 
   <article>
     <header class="hero">
       <div class="hero-eyebrow">Artikel</div>
       <h1>{post.data.title}</h1>
       <p class="hero-deck">{post.data.description}</p>
-      <div class="hero-meta">{formatDate(post.data.date)}</div>
+      <div class="hero-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></div>
     </header>
 
     {post.data.image && (
       <div class="hero-image">
-        <img src={post.data.image} alt={post.data.title} loading="lazy" />
+        <img src={post.data.image} alt={post.data.title} width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />
       </div>
     )}
 

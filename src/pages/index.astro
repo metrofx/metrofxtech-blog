@@ -6,7 +6,6 @@ const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const POSTS_PER_PAGE = 5;
-const initialPosts = allPosts.slice(0, POSTS_PER_PAGE);
 const hasMorePosts = allPosts.length > POSTS_PER_PAGE;
 
 function formatDate(date: Date) {
@@ -21,15 +20,20 @@ function formatDate(date: Date) {
 <Layout title="metrofxtech — Blog teknologi, AI, dan geopolitik" description="Kumpulan artikel teknologi, AI, dan geopolitik dalam Bahasa Indonesia." type="website">
   <style>
     .masthead {
+      display: block;
       background: var(--surface);
       color: var(--ink);
       text-align: center;
       padding: 12px 24px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       border-bottom: 1px solid var(--border);
+    }
+    .masthead:hover {
+      text-decoration: none;
+      color: var(--accent-text);
     }
     .hero {
       max-width: 720px;
@@ -39,10 +43,10 @@ function formatDate(date: Date) {
     }
     .hero-eyebrow {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 16px;
     }
     .hero h1 {
@@ -74,12 +78,13 @@ function formatDate(date: Date) {
     }
     .post-item:first-child { padding-top: 0; }
     .post-item:last-child { border-bottom: none; }
-    .post-item.hidden {
+    /* Hidden posts only collapse when JS runs; without JS every article stays reachable. */
+    html.js .post-item.hidden {
       display: none;
     }
     .post-meta {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--muted);
@@ -94,7 +99,7 @@ function formatDate(date: Date) {
       margin-bottom: 0.5rem;
     }
     .post-title a { color: inherit; }
-    .post-title a:hover { color: var(--accent); text-decoration: none; }
+    .post-title a:hover { color: var(--accent-text); text-decoration: none; }
     .post-desc {
       color: var(--muted);
       font-size: 0.95rem;
@@ -108,10 +113,10 @@ function formatDate(date: Date) {
     }
     .post-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 4px;
@@ -121,6 +126,11 @@ function formatDate(date: Date) {
       margin: 0 auto 80px;
       text-align: center;
       padding: 0 24px;
+      /* The button is useless without JS, so it only appears once the script can wire it up. */
+      display: none;
+    }
+    html.js .load-more-container {
+      display: block;
     }
     .load-more-btn {
       background: var(--surface);
@@ -128,7 +138,7 @@ function formatDate(date: Date) {
       border: 1px solid var(--border);
       padding: 14px 32px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       cursor: pointer;
@@ -138,7 +148,7 @@ function formatDate(date: Date) {
     .load-more-btn:hover {
       background: var(--border-light);
       border-color: var(--accent);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .load-more-btn:focus-visible {
       outline: 2px solid var(--accent);
@@ -147,32 +157,43 @@ function formatDate(date: Date) {
     .load-more-btn.hidden {
       display: none;
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .footer {
       background: var(--surface);
       color: var(--muted);
       text-align: center;
-      padding: 24px;
+      padding: 24px 24px calc(72px + env(safe-area-inset-bottom, 0px));
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.8;
       border-top: 1px solid var(--border);
     }
     .footer a {
-      color: var(--accent);
+      color: var(--accent-text);
       text-decoration: none;
     }
     .footer a:hover {
       text-decoration: underline;
     }
     @media (max-width: 600px) {
-      body { font-size: 16px; }
+      :global(body) { font-size: 16px; }
       .hero { padding: 32px 16px 24px; }
       .post-list { padding: 28px 16px 60px; }
-      .load-more-btn { padding: 12px 24px; font-size: 10px; }
+      .load-more-btn { padding: 12px 24px; }
     }
   </style>
 
-  <div class="masthead">Teknologi, AI & Geopolitik</div>
+  <a class="masthead" href="/">Teknologi, AI &amp; Geopolitik</a>
 
   <header class="hero">
     <div class="hero-eyebrow">Blog</div>
@@ -182,8 +203,8 @@ function formatDate(date: Date) {
 
   <ul class="post-list" id="post-list">
     {allPosts.map((post, index) => (
-      <li class={`post-item ${index >= POSTS_PER_PAGE ? 'hidden' : ''}`} data-index={index}>
-        <div class="post-meta">{formatDate(post.data.date)}</div>
+      <li class={`post-item ${index >= POSTS_PER_PAGE ? 'hidden' : ''}`}>
+        <div class="post-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></div>
         <h2 class="post-title">
           <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
         </h2>
@@ -201,9 +222,10 @@ function formatDate(date: Date) {
 
   {hasMorePosts && (
     <div class="load-more-container">
-      <button class="load-more-btn" id="load-more-btn" data-loaded={POSTS_PER_PAGE}>
-        Muat 5 artikel lagi
+      <button class="load-more-btn" id="load-more-btn" type="button" aria-controls="post-list">
+        Muat artikel lagi
       </button>
+      <p class="sr-only" id="load-more-status" aria-live="polite"></p>
     </div>
   )}
 
@@ -212,31 +234,52 @@ function formatDate(date: Date) {
   </footer>
 
   <script is:inline>
-    (function() {
-      const btn = document.getElementById('load-more-btn');
-      const list = document.getElementById('post-list');
+    (function () {
+      var btn = document.getElementById('load-more-btn');
+      var list = document.getElementById('post-list');
+      var status = document.getElementById('load-more-status');
       if (!btn || !list) return;
 
-      const POSTS_PER_PAGE = 5;
-      let loaded = POSTS_PER_PAGE;
+      var POSTS_PER_PAGE = 5;
+      var total = list.querySelectorAll('.post-item').length;
 
-      btn.addEventListener('click', () => {
-        const hiddenItems = list.querySelectorAll('.post-item.hidden');
-        const toShow = Array.from(hiddenItems).slice(0, POSTS_PER_PAGE);
+      function remaining() {
+        return list.querySelectorAll('.post-item.hidden').length;
+      }
 
-        toShow.forEach(item => item.classList.remove('hidden'));
-        loaded += toShow.length;
-
-        if (loaded >= list.children.length) {
-          btn.classList.add('hidden');
-        }
-
-        btn.textContent = `Muat 5 artikel lagi (${list.children.length - loaded} tersisa)`;
-        if (list.children.length - loaded <= 0) {
+      function updateButton() {
+        var left = remaining();
+        if (left <= 0) {
           btn.textContent = 'Semua artikel dimuat';
           btn.disabled = true;
+          btn.classList.add('hidden');
+          return;
+        }
+        btn.textContent = left > POSTS_PER_PAGE
+          ? 'Muat ' + POSTS_PER_PAGE + ' artikel lagi (' + left + ' tersisa)'
+          : 'Muat ' + left + ' artikel lagi (' + left + ' tersisa)';
+      }
+
+      btn.addEventListener('click', function () {
+        var toShow = Array.prototype.slice.call(
+          list.querySelectorAll('.post-item.hidden'),
+          0,
+          POSTS_PER_PAGE
+        );
+        toShow.forEach(function (item) { item.classList.remove('hidden'); });
+
+        if (status) {
+          status.textContent = toShow.length + ' artikel dimuat, ' + remaining() + ' tersisa.';
+        }
+
+        updateButton();
+        if (btn.classList.contains('hidden') && document.activeElement === btn) {
+          var lastLink = toShow[toShow.length - 1].querySelector('a');
+          if (lastLink) lastLink.focus();
         }
       });
+
+      updateButton();
     })();
   </script>
 </Layout>
