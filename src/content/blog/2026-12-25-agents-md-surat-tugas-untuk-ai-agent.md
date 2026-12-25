@@ -3,6 +3,7 @@ title: "AGENTS.md: Surat Tugas untuk AI Agent"
 description: "Folder proyek menentukan tempat AI agent bekerja. AGENTS.md menjelaskan cara dan batas kerjanya. Keduanya mengubah prompt yang lepas menjadi delegasi yang dapat diulang."
 date: 2026-12-25
 tags: ["AI Agent", "AGENTS.md", "Workflow", "Produktivitas", "Manajemen Proyek"]
+image: "/images/agents-md-surat-tugas-hero.jpg"
 lang: "id"
 draft: false
 ---
